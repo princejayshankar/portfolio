@@ -3,6 +3,7 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
 <title>Prince Jay Shankar | AI Engineer</title>
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -18,7 +19,6 @@
     --secondary:#7B61FF;
     --text:#E5E7EB;
     --muted:#9CA3AF;
-    --shadow:0 10px 40px rgba(0,0,0,0.3);
 }
 
 *{
@@ -40,7 +40,7 @@ body::-webkit-scrollbar{
 }
 
 body::-webkit-scrollbar-thumb{
-    background:var(--primary);
+    background:linear-gradient(var(--primary),var(--secondary));
     border-radius:20px;
 }
 
@@ -57,12 +57,8 @@ a{
 }
 
 section{
-    padding:100px 8%;
+    padding:110px 8%;
     position:relative;
-}
-
-h1,h2,h3,h4{
-    font-family:'Space Grotesk',sans-serif;
 }
 
 .container{
@@ -71,22 +67,41 @@ h1,h2,h3,h4{
 }
 
 .glass{
-    background:var(--card);
-    backdrop-filter:blur(15px);
+    background:rgba(255,255,255,0.04);
+    backdrop-filter:blur(16px);
     border:1px solid var(--border);
     border-radius:24px;
 }
 
+.section-title{
+    font-size:3rem;
+    text-align:center;
+    margin-bottom:20px;
+    font-family:'Space Grotesk',sans-serif;
+}
+
+.section-sub{
+    text-align:center;
+    color:var(--muted);
+    margin-bottom:60px;
+    line-height:1.8;
+}
+
 .btn{
-    padding:14px 26px;
+    padding:14px 28px;
     border-radius:14px;
     border:none;
-    font-weight:600;
     cursor:pointer;
+    font-weight:600;
     transition:0.3s ease;
     display:inline-flex;
     align-items:center;
+    justify-content:center;
     gap:10px;
+}
+
+.btn:hover{
+    transform:translateY(-4px);
 }
 
 .btn-primary{
@@ -95,44 +110,29 @@ h1,h2,h3,h4{
 }
 
 .btn-outline{
-    border:1px solid rgba(255,255,255,0.2);
-    background:transparent;
-    color:var(--text);
+    border:1px solid rgba(255,255,255,0.15);
+    color:white;
 }
 
-.btn:hover{
-    transform:translateY(-3px);
-}
-
-.section-title{
-    font-size:3rem;
-    margin-bottom:20px;
-    text-align:center;
-}
-
-.section-sub{
-    text-align:center;
-    color:var(--muted);
-    margin-bottom:60px;
-}
+/* PROGRESS BAR */
 
 .progress-bar{
     position:fixed;
     top:0;
     left:0;
+    width:0%;
     height:4px;
     background:linear-gradient(to right,var(--primary),var(--secondary));
-    width:0%;
-    z-index:9999;
+    z-index:99999;
 }
 
 /* NAVBAR */
 
 nav{
     position:fixed;
-    width:100%;
     top:0;
-    z-index:999;
+    width:100%;
+    z-index:9999;
     padding:20px 8%;
     transition:0.3s ease;
 }
@@ -145,14 +145,8 @@ nav.scrolled{
 
 .nav-container{
     display:flex;
-    justify-content:space-between;
+    justify-content:flex-end;
     align-items:center;
-}
-
-.logo{
-    font-size:1.5rem;
-    font-weight:800;
-    color:var(--primary);
 }
 
 .nav-links{
@@ -162,7 +156,8 @@ nav.scrolled{
 
 .nav-links a{
     color:var(--muted);
-    transition:0.3s;
+    transition:0.3s ease;
+    font-weight:500;
 }
 
 .nav-links a:hover{
@@ -188,7 +183,7 @@ nav.scrolled{
     background:radial-gradient(circle,var(--secondary),transparent 70%);
     top:-200px;
     right:-200px;
-    opacity:0.25;
+    opacity:0.2;
 }
 
 .hero::after{
@@ -205,13 +200,39 @@ nav.scrolled{
 .hero-content{
     text-align:center;
     max-width:900px;
-    z-index:10;
+    z-index:5;
+}
+
+.profile-wrapper{
+    margin-bottom:35px;
+    display:flex;
+    justify-content:center;
+}
+
+.profile-img{
+    width:190px;
+    height:190px;
+    border-radius:50%;
+    object-fit:cover;
+    border:4px solid rgba(255,255,255,0.08);
+    box-shadow:
+        0 0 30px rgba(0,245,212,0.25),
+        0 0 80px rgba(123,97,255,0.15);
+    transition:0.4s ease;
+}
+
+.profile-img:hover{
+    transform:scale(1.05);
+    box-shadow:
+        0 0 40px rgba(0,245,212,0.45),
+        0 0 100px rgba(123,97,255,0.25);
 }
 
 .hero h1{
     font-size:5rem;
     line-height:1.1;
     margin-bottom:20px;
+    font-family:'Space Grotesk',sans-serif;
 }
 
 .hero h1 span{
@@ -223,14 +244,15 @@ nav.scrolled{
 .typing{
     color:var(--primary);
     font-size:1.4rem;
-    margin-bottom:20px;
+    margin-bottom:25px;
     height:40px;
+    font-weight:600;
 }
 
 .hero p{
     color:var(--muted);
-    font-size:1.15rem;
-    line-height:1.8;
+    line-height:1.9;
+    font-size:1.1rem;
     margin-bottom:40px;
 }
 
@@ -254,9 +276,9 @@ nav.scrolled{
 }
 
 .about-card p{
-    color:var(--muted);
-    line-height:1.8;
     margin-top:20px;
+    line-height:1.9;
+    color:var(--muted);
 }
 
 .stats{
@@ -266,13 +288,14 @@ nav.scrolled{
 }
 
 .stat-box{
-    padding:30px;
+    padding:35px;
     text-align:center;
 }
 
 .stat-box h3{
     font-size:2rem;
     color:var(--primary);
+    margin-bottom:10px;
 }
 
 /* SKILLS */
@@ -284,7 +307,7 @@ nav.scrolled{
 }
 
 .skill-card{
-    padding:30px;
+    padding:35px;
     transition:0.4s ease;
 }
 
@@ -295,6 +318,7 @@ nav.scrolled{
 
 .skill-card h3{
     margin-bottom:20px;
+    font-family:'Space Grotesk',sans-serif;
 }
 
 .skill-card ul{
@@ -319,10 +343,12 @@ nav.scrolled{
     position:relative;
     overflow:hidden;
     transition:0.4s ease;
+    display:block;
+    cursor:pointer;
 }
 
 .project-card:hover{
-    transform:translateY(-10px);
+    transform:translateY(-10px) scale(1.01);
 }
 
 .project-card::before{
@@ -333,8 +359,8 @@ nav.scrolled{
     border-radius:24px;
     background:linear-gradient(135deg,var(--primary),var(--secondary));
     -webkit-mask:
-    linear-gradient(#fff 0 0) content-box,
-    linear-gradient(#fff 0 0);
+      linear-gradient(#fff 0 0) content-box,
+      linear-gradient(#fff 0 0);
     -webkit-mask-composite:xor;
     mask-composite:exclude;
 }
@@ -342,30 +368,30 @@ nav.scrolled{
 .project-card h3{
     margin-bottom:20px;
     font-size:1.5rem;
+    font-family:'Space Grotesk',sans-serif;
 }
 
 .project-card p{
     color:var(--muted);
-    line-height:1.7;
-    margin-bottom:20px;
+    line-height:1.8;
+    margin-bottom:25px;
 }
 
 .tags{
     display:flex;
     flex-wrap:wrap;
     gap:10px;
-    margin-bottom:20px;
 }
 
 .tag{
     padding:8px 14px;
-    background:rgba(255,255,255,0.06);
     border-radius:30px;
-    font-size:0.85rem;
+    background:rgba(255,255,255,0.06);
     color:var(--primary);
+    font-size:0.85rem;
 }
 
-/* TIMELINE */
+/* EXPERIENCE */
 
 .timeline{
     position:relative;
@@ -378,9 +404,9 @@ nav.scrolled{
     position:absolute;
     left:50%;
     width:2px;
-    background:rgba(255,255,255,0.1);
     top:0;
     bottom:0;
+    background:rgba(255,255,255,0.08);
 }
 
 .timeline-item{
@@ -398,16 +424,22 @@ nav.scrolled{
 }
 
 .timeline-content{
-    padding:30px;
+    padding:35px;
 }
 
 .timeline-content h3{
     margin-bottom:10px;
+    font-family:'Space Grotesk',sans-serif;
+}
+
+.timeline-content h4{
+    color:var(--primary);
+    margin-bottom:15px;
 }
 
 .timeline-content p{
     color:var(--muted);
-    line-height:1.7;
+    line-height:1.8;
 }
 
 /* CERTIFICATIONS */
@@ -419,21 +451,12 @@ nav.scrolled{
 }
 
 .cert-card{
-    padding:30px;
+    padding:35px;
     text-align:center;
 }
 
-/* GITHUB */
-
-.github-box{
-    padding:40px;
-    text-align:center;
-}
-
-.github-box img{
-    width:100%;
-    margin-top:30px;
-    border-radius:20px;
+.cert-card h3{
+    margin-bottom:15px;
 }
 
 /* CONTACT */
@@ -445,12 +468,18 @@ nav.scrolled{
 }
 
 .contact-card{
-    padding:30px;
+    padding:35px;
     text-align:center;
+    transition:0.3s ease;
+}
+
+.contact-card:hover{
+    transform:translateY(-8px);
 }
 
 .contact-card h3{
     margin-bottom:15px;
+    color:var(--primary);
 }
 
 /* FOOTER */
@@ -541,6 +570,11 @@ nav{
     flex-direction:column;
 }
 
+.profile-img{
+    width:150px;
+    height:150px;
+}
+
 }
 
 </style>
@@ -555,9 +589,8 @@ nav{
 <!-- NAVBAR -->
 
 <nav id="navbar">
-<div class="nav-container">
 
-<div class="logo">Prince.AI</div>
+<div class="nav-container">
 
 <div class="nav-links">
 <a href="#about">About</a>
@@ -568,6 +601,7 @@ nav{
 </div>
 
 </div>
+
 </nav>
 
 <!-- HERO -->
@@ -575,6 +609,10 @@ nav{
 <section class="hero">
 
 <div class="hero-content fade-up">
+
+<div class="profile-wrapper">
+<img src="profile.png" alt="Prince Jay Shankar" class="profile-img">
+</div>
 
 <h1>
 Prince <span>Jay Shankar</span>
@@ -584,25 +622,29 @@ Prince <span>Jay Shankar</span>
 
 <p>
 Aspiring AI Engineer specializing in Generative AI, Agentic AI Systems,
-RAG Pipelines, LangChain, LangGraph, Deep Learning & scalable AI workflows.
-Building intelligent systems that solve real-world problems.
+LangChain, LangGraph, Deep Learning & RAG workflows.
+Building scalable intelligent systems solving real-world AI problems.
 </p>
 
 <div class="hero-buttons">
 
 <a href="#projects" class="btn btn-primary">
-View Projects
+Projects
 </a>
 
 <a href="resume.pdf" class="btn btn-outline" target="_blank">
-Download Resume
+Resume
 </a>
 
-<a href="https://github.com/princejayshankar" target="_blank" class="btn btn-outline">
+<a href="https://github.com/princejayshankar"
+target="_blank"
+class="btn btn-outline">
 GitHub
 </a>
 
-<a href="https://www.linkedin.com/in/prince-jay-shankar-2435b8247/" target="_blank" class="btn btn-outline">
+<a href="https://www.linkedin.com/in/prince-jay-shankar-2435b8247/"
+target="_blank"
+class="btn btn-outline">
 LinkedIn
 </a>
 
@@ -621,7 +663,7 @@ LinkedIn
 <h2 class="section-title fade-up">About Me</h2>
 
 <p class="section-sub fade-up">
-AI Engineer passionate about building intelligent systems & modern AI workflows.
+AI Engineer passionate about intelligent workflows, Generative AI & scalable AI systems.
 </p>
 
 <div class="about-grid">
@@ -632,13 +674,14 @@ AI Engineer passionate about building intelligent systems & modern AI workflows.
 
 <p>
 I'm Prince Jay Shankar, a Computer Science Engineer focused on AI Engineering,
-Generative AI, Agentic Systems, Retrieval-Augmented Generation (RAG), and Deep Learning.
-I enjoy designing intelligent workflows using LangChain, LangGraph, OpenAI APIs,
-TensorFlow, and scalable AI architectures.
+Generative AI, Agentic Systems, RAG Pipelines, and Deep Learning.
+I enjoy building intelligent AI workflows using LangChain, LangGraph,
+OpenAI APIs, TensorFlow, and scalable AI architectures.
 </p>
 
 <p>
-My goal is to build production-grade AI systems capable of solving real-world problems efficiently.
+My goal is to create production-grade AI systems capable of solving
+real-world business and automation problems efficiently.
 </p>
 
 </div>
@@ -743,7 +786,9 @@ My goal is to build production-grade AI systems capable of solving real-world pr
 
 <div class="projects-grid">
 
-<div class="project-card glass fade-up">
+<a href="https://github.com/princejayshankar/AI_PROJECT/tree/main/BlogAgentic_project"
+target="_blank"
+class="project-card glass fade-up">
 
 <h3>Agentic RAG Blog Generation System</h3>
 
@@ -761,13 +806,11 @@ and improve contextual relevance.
 <div class="tag">OpenAI</div>
 </div>
 
-<a href="https://github.com/princejayshankar/AI_PROJECT/tree/main/BlogAgentic_project" target="_blank" class="btn btn-primary">
-View Project
 </a>
 
-</div>
-
-<div class="project-card glass fade-up">
+<a href="https://github.com/princejayshankar/Deep_Learning_Project"
+target="_blank"
+class="project-card glass fade-up">
 
 <h3>Deep Learning Image Classification</h3>
 
@@ -783,13 +826,11 @@ using TensorFlow & PyTorch for image classification tasks with high prediction a
 <div class="tag">Deep Learning</div>
 </div>
 
-<a href="https://github.com/princejayshankar/Deep_Learning_Project" target="_blank" class="btn btn-primary">
-View Project
 </a>
 
-</div>
-
-<div class="project-card glass fade-up">
+<a href="https://github.com/princejayshankar/Machine_Learning"
+target="_blank"
+class="project-card glass fade-up">
 
 <h3>Machine Learning Pipeline</h3>
 
@@ -805,13 +846,11 @@ feature engineering techniques for predictive analysis and intelligent data proc
 <div class="tag">ML</div>
 </div>
 
-<a href="https://github.com/princejayshankar/Machine_Learning" target="_blank" class="btn btn-primary">
-View Project
 </a>
 
-</div>
-
-<div class="project-card glass fade-up">
+<a href="https://www.credly.com/badges/47e83c05-d7da-4377-9e4a-c23629f35c13/public_url"
+target="_blank"
+class="project-card glass fade-up">
 
 <h3>AWS Cloud Infrastructure</h3>
 
@@ -827,11 +866,7 @@ improving scalability, reducing downtime, and enhancing system reliability.
 <div class="tag">VPC</div>
 </div>
 
-<a href="https://www.credly.com/badges/47e83c05-d7da-4377-9e4a-c23629f35c13/public_url" target="_blank" class="btn btn-primary">
-View Credential
 </a>
-
-</div>
 
 </div>
 
@@ -920,30 +955,6 @@ security optimization, and multi-region deployment strategies.
 
 </section>
 
-<!-- GITHUB -->
-
-<section>
-
-<div class="container">
-
-<h2 class="section-title fade-up">GitHub Activity</h2>
-
-<div class="github-box glass fade-up">
-
-<p>
-Open-source projects, AI workflows, Deep Learning implementations & scalable ML systems.
-</p>
-
-<img src="https://github-readme-stats.vercel.app/api?username=princejayshankar&show_icons=true&theme=tokyonight" />
-
-<img src="https://github-readme-streak-stats.herokuapp.com/?user=princejayshankar&theme=tokyonight" />
-
-</div>
-
-</div>
-
-</section>
-
 <!-- CONTACT -->
 
 <section id="contact">
@@ -954,20 +965,33 @@ Open-source projects, AI workflows, Deep Learning implementations & scalable ML 
 
 <div class="contact-grid">
 
-<div class="contact-card glass fade-up">
+<a href="mailto:princejayshankar@gmail.com" class="contact-card glass fade-up">
+
 <h3>Email</h3>
+
 <p>princejayshankar@gmail.com</p>
-</div>
 
-<div class="contact-card glass fade-up">
+</a>
+
+<a href="https://github.com/princejayshankar"
+target="_blank"
+class="contact-card glass fade-up">
+
 <h3>GitHub</h3>
-<p>github.com/princejayshankar</p>
-</div>
 
-<div class="contact-card glass fade-up">
+<p>github.com/princejayshankar</p>
+
+</a>
+
+<a href="https://www.linkedin.com/in/prince-jay-shankar-2435b8247/"
+target="_blank"
+class="contact-card glass fade-up">
+
 <h3>LinkedIn</h3>
+
 <p>Prince Jay Shankar</p>
-</div>
+
+</a>
 
 </div>
 
@@ -980,8 +1004,6 @@ Open-source projects, AI workflows, Deep Learning implementations & scalable ML 
 <footer>
 © 2026 Prince Jay Shankar • AI Engineer Portfolio
 </footer>
-
-<!-- JAVASCRIPT -->
 
 <script>
 
@@ -1035,7 +1057,7 @@ window.addEventListener('scroll', ()=>{
 
 });
 
-/* SCROLL PROGRESS */
+/* PROGRESS BAR */
 
 window.addEventListener('scroll', ()=>{
 
@@ -1049,7 +1071,7 @@ window.addEventListener('scroll', ()=>{
 
 });
 
-/* FADE UP */
+/* FADE ANIMATION */
 
 const observer = new IntersectionObserver((entries)=>{
     entries.forEach(entry=>{
@@ -1084,6 +1106,7 @@ class Particle{
     }
 
     update(){
+
         this.x += this.speedX;
         this.y += this.speedY;
 
@@ -1092,13 +1115,19 @@ class Particle{
 
         if(this.y > canvas.height) this.y = 0;
         if(this.y < 0) this.y = canvas.height;
+
     }
 
     draw(){
+
         ctx.fillStyle = '#00F5D4';
+
         ctx.beginPath();
+
         ctx.arc(this.x,this.y,this.size,0,Math.PI*2);
+
         ctx.fill();
+
     }
 
 }
@@ -1108,7 +1137,9 @@ function initParticles(){
     particlesArray = [];
 
     for(let i=0;i<100;i++){
+
         particlesArray.push(new Particle());
+
     }
 
 }
@@ -1117,9 +1148,11 @@ function animateParticles(){
 
     ctx.clearRect(0,0,canvas.width,canvas.height);
 
-    particlesArray.forEach(particle=>{
+    particlesArray.forEach((particle)=>{
+
         particle.update();
         particle.draw();
+
     });
 
     requestAnimationFrame(animateParticles);
